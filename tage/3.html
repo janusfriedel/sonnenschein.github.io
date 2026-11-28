@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amelie</title>
+
+    <style>
+        body {
+            background: #202124;
+            justify-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #681E36;
+            color: #F3E8E6;
+            width: 100%;
+        }
+
+        @media (max-width: 550px) {
+            .calendar {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .door {
+                height: 100px;
+                font-size: 26px;
+            }
+        }
+
+        .door {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+            background: #D6AD70;
+            color: #202124;
+            border: 2px solid #202124;
+            border-radius: 10px;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .door.locked {
+            background: #444;
+            color: #888;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .bild {
+            background: #681E36;
+            color: #F3E8E6;
+            width: 100%;
+            text-align: center;
+            padding-bottom: 20px;
+            padding-top: 20px;
+            box-sizing: border-box;
+            overflow-x: auto;
+        }
+
+        .link {
+            background: #D6AD70;
+            padding: 10px;
+            border: 2px solid #202124;
+            border-radius: 10px;
+            margin-top: 100px;
+        }
+
+        .button {
+            margin-top: 40px;
+            background: #681E36;
+            color: #F3E8E6;
+            padding: 15px 40px;
+            border: 2px solid #D6AD70;
+            border-radius: 10px;
+            text-align: center;
+            display: flex;
+        }
+
+        h1, h2 {
+            color: #D6AD70;
+            text-align: center;
+        }
+
+        a {
+            color: #202124;
+        }
+
+        img {
+            height: 100px;
+            width: auto;
+            padding: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Souly</h1>
+
+    <div class="bild">
+        Die Musik von Souly mögen wir beide gerne.
+        Ich finde sie ist etwas das uns verbindet und etwas das uns beide Ausmacht.<br>
+        Vor kurzem hat Souly wieder einen neuen Track released. Banger!<br>
+        Schon reingehört?<br>
+        <img src="../img/souly.jpg" href="https://www.youtube.com/watch?v=MZabygRzABg">
+    </div>
+
+    <div class="link">
+        <a href="../kalender.html">Zurück</a>
+    </div>
+
+</body>
+</html>
