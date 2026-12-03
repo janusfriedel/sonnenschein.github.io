@@ -1,1 +1,266 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amelie</title>
+
+<style>
+body {
+    margin: 0;
+    background: #202124;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+/* Schneekugel */
+
+.bild {
+    background: #681E36;
+    width: 100%;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.globe {
+    width: 340px;
+    height: 340px;
+    max-width: 90vw;
+    max-height: 90vw;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#809bad, #d6e8ed 85%);
+    border: 9px solid rgba(255,255,255,0.65);
+    box-shadow:
+        inset -20px -20px 50px #36536b,
+        inset 15px 15px 35px rgba(255,255,255,0.6),
+        0 0 40px rgba(190,230,255,0.3);
+}
+
+.globe::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 35px;
+    width: 80px;
+    height: 160px;
+    border-radius: 50%;
+    transform: rotate(25deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.mountain {
+    position: absolute;
+    bottom: 70px;
+    width: 170px;
+    height: 130px;
+    background: #dce8e9;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.one {
+    left: -40px;
+}
+
+.two {
+    right: -40px;
+    height: 160px;
+    width: 190px;
+}
+
+.house {
+    position: absolute;
+    bottom: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95px;
+    height: 75px;
+    background: #754d47;
+    z-index: 3;
+}
+
+.roof {
+    position: absolute;
+    top: -40px;
+    left: -12px;
+    width: 120px;
+    height: 55px;
+    background: #39434c;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.roof::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #eef4f3;
+    clip-path: polygon(50% 0, 63% 28%, 100% 100%, 0 100%, 37% 28%);
+}
+
+.window {
+    position: absolute;
+    top: 15px;
+    left: 13px;
+    width: 22px;
+    height: 25px;
+    background: #ffdd91;
+    box-shadow: 0 0 20px #ffcb71;
+}
+
+.house-door {
+    position: absolute;
+    right: 12px;
+    bottom: 0;
+    width: 24px;
+    height: 42px;
+    background: #42302c;
+}
+
+.tree {
+    position: absolute;
+    bottom: 70px;
+    z-index: 4;
+    width: 55px;
+    height: 100px;
+}
+
+.tree::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    border-left: 28px solid transparent;
+    border-right: 28px solid transparent;
+    border-bottom: 100px solid #315c50;
+}
+
+.tree.left {
+    left: 30px;
+    transform: scale(.85);
+}
+
+.tree.right {
+    right: 25px;
+    transform: scale(1.1);
+}
+
+.landscape {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 115px;
+    background: #f0f5f4;
+    border-radius: 50% 50% 0 0;
+}
+
+.snow {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.flake {
+    position: absolute;
+    top: -15px;
+    background: white;
+    border-radius: 50%;
+    opacity: .9;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-20px);
+    }
+    to {
+        transform: translateY(360px);
+    }
+}
+
+/* Sockel */
+
+.base {
+    width: 240px;
+    height: 35px;
+    margin: -4px auto 0;
+    background: linear-gradient(90deg, #5b3034, #a45b54, #5b3034);
+    border-radius: 5px 5px 25px 25px;
+    border-top: 5px solid #d5a77b;
+}
+
+/* Zurück-Link */
+
+.link {
+    display: inline-block;
+    background: #D6AD70;
+    padding: 10px 20px;
+    border: 2px solid #202124;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+.link a {
+    color: #202124;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bild">
+
+    <div>
+        <div class="globe">
+
+            <div class="mountain one"></div>
+            <div class="mountain two"></div>
+
+            <div class="tree left"></div>
+            <div class="tree right"></div>
+
+            <div class="house">
+                <div class="roof"></div>
+                <div class="window"></div>
+                <div class="house-door"></div>
+            </div>
+
+            <div class="landscape"></div>
+            <div class="snow" id="snow"></div>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="link">
+    <a href="../kalender.html">Zurück</a>
+</div>
+
+<script>
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 65; i++) {
+    const flake = document.createElement("div");
+    flake.className = "flake";
+
+    const size = Math.random() * 5 + 2;
+
+    flake.style.width = size + "px";
+    flake.style.height = size + "px";
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.animationDuration = (Math.random() * 5 + 3) + "s";
+    flake.style.animationDelay = -(Math.random() * 8) + "s";
+
+    snow.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
