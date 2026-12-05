@@ -97,11 +97,14 @@
         }
 
         img {
-            height: 100px;
+            height: 200px;
             width: auto;
             padding: 20px;
         }
-
+        .pb {
+            height: 80px;
+            width: auto;
+        }
     </style>
 </head>
 
@@ -115,7 +118,7 @@
                 <img src="../img/snowman_cover.jpg">
             </a> <br>
             <a>
-                <img src="../img/play.jpg" onclick="document.getElementById('sound').play()">
+                <img class = "pb" src="../img/play.jpg" onclick="document.getElementById('sound').play()">
     	            <audio id="sound" src="../img/snowman.mp3"></audio>
             </a>
     </div>
