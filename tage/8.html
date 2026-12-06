@@ -1,1 +1,397 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amelie</title>
+
+<style>
+body {
+    margin: 0;
+    background: #202124;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+/* Winterlandschaft */
+
+.bild {
+    background: #681E36;
+    width: 100%;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.scene {
+    width: 340px;
+    height: 390px;
+    max-width: 90vw;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    background: linear-gradient(#809bad, #d6e8ed);
+    box-shadow: inset 0 0 40px rgba(255,255,255,0.3);
+}
+
+/* Schneeboden */
+
+.ground {
+    position: absolute;
+    bottom: -25px;
+    left: -10%;
+    width: 120%;
+    height: 90px;
+    background: #f0f5f4;
+    border-radius: 50% 50% 0 0;
+}
+
+/* Schneemann */
+
+.snowman {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 310px;
+    z-index: 3;
+}
+
+/* Schneebälle */
+
+.snowman-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 145px;
+    height: 145px;
+    background: radial-gradient(circle at 35% 25%, white, #dce8e9);
+    border-radius: 50%;
+    box-shadow: inset -10px -10px 20px #b8cbd0;
+}
+
+.snowman-middle {
+    position: absolute;
+    bottom: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 110px;
+    background: radial-gradient(circle at 35% 25%, white, #dce8e9);
+    border-radius: 50%;
+    box-shadow: inset -8px -8px 15px #b8cbd0;
+}
+
+.snowman-head {
+    position: absolute;
+    bottom: 205px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78px;
+    height: 78px;
+    background: radial-gradient(circle at 35% 25%, white, #dce8e9);
+    border-radius: 50%;
+    box-shadow: inset -6px -6px 12px #b8cbd0;
+    z-index: 3;
+}
+
+/* Gesicht */
+
+.eye {
+    position: absolute;
+    top: 25px;
+    width: 7px;
+    height: 7px;
+    background: #30343a;
+    border-radius: 50%;
+}
+
+.eye.left {
+    left: 22px;
+}
+
+.eye.right {
+    right: 22px;
+}
+
+.nose {
+    position: absolute;
+    top: 37px;
+    left: 48px;
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 27px solid #e58b3b;
+}
+
+.mouth {
+    position: absolute;
+    top: 46px;
+    left: 26px;
+    display: flex;
+    gap: 5px;
+}
+
+.mouth span {
+    width: 4px;
+    height: 4px;
+    background: #444;
+    border-radius: 50%;
+}
+
+/* Hut */
+
+.hat {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 57px;
+    height: 42px;
+    background: #34333b;
+    border-radius: 5px 5px 0 0;
+}
+
+.hat::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 70px;
+    height: 9px;
+    left: -6px;
+    background: #681E36;
+}
+
+.hat::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: -13px;
+    width: 83px;
+    height: 9px;
+    background: #34333b;
+    border-radius: 5px;
+}
+
+/* Schal */
+
+.scarf {
+    position: absolute;
+    top: 99px;
+    left: 68px;
+    width: 114px;
+    height: 13px;
+    background: #681E36;
+    border-radius: 5px;
+    z-index: 5;
+}
+
+.scarf::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 78px;
+    width: 19px;
+    height: 40px;
+    background: #681E36;
+    transform: rotate(-10deg);
+    border-radius: 0 0 5px 5px;
+}
+
+/* Knöpfe */
+
+.button-snowman {
+    position: absolute;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translateX(-50%);
+    background: #34343a;
+    border-radius: 50%;
+    z-index: 5;
+}
+
+.b1 { top: 133px; }
+.b2 { top: 158px; }
+.b3 { top: 183px; }
+
+/* Arme */
+
+.arm {
+    position: absolute;
+    width: 75px;
+    height: 7px;
+    background: #68462e;
+    border-radius: 5px;
+    top: 145px;
+    z-index: 1;
+}
+
+/* Linker Arm */
+
+.arm-left {
+    left: 15px;
+    transform: rotate(195deg);
+    transform-origin: right center;
+}
+
+/* Rechter Arm winkt */
+
+.arm-right {
+    left: 160px;
+    transform-origin: left center;
+    animation: wave 1s ease-in-out infinite alternate;
+}
+
+.arm-right::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -12px;
+    width: 30px;
+    height: 6px;
+    background: #68462e;
+    border-radius: 5px;
+    transform: rotate(-45deg);
+}
+
+.arm-right::after {
+    content: "";
+    position: absolute;
+    right: -3px;
+    top: -17px;
+    width: 6px;
+    height: 22px;
+    background: #68462e;
+    border-radius: 5px;
+    transform: rotate(20deg);
+}
+
+@keyframes wave {
+    from {
+        transform: rotate(-55deg);
+    }
+    to {
+        transform: rotate(15deg);
+    }
+}
+
+/* Schneeflocken */
+
+.snow {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.flake {
+    position: absolute;
+    top: -15px;
+    background: white;
+    border-radius: 50%;
+    opacity: .9;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-20px);
+    }
+    to {
+        transform: translateY(420px);
+    }
+}
+
+/* Zurück-Link */
+
+.link {
+    display: inline-block;
+    background: #D6AD70;
+    padding: 10px 20px;
+    border: 2px solid #202124;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+.link a {
+    color: #202124;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bild">
+
+    <div class="scene">
+
+        <div class="snowman">
+
+            <div class="arm arm-left"></div>
+            <div class="arm arm-right"></div>
+
+            <div class="snowman-bottom"></div>
+            <div class="snowman-middle"></div>
+
+            <div class="scarf"></div>
+
+            <div class="button-snowman b1"></div>
+            <div class="button-snowman b2"></div>
+            <div class="button-snowman b3"></div>
+
+            <div class="snowman-head">
+                <div class="hat"></div>
+
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+
+                <div class="nose"></div>
+
+                <div class="mouth">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="ground"></div>
+        <div class="snow" id="snow"></div>
+
+    </div>
+
+</div>
+
+<div class="link">
+    <a href="../kalender.html">Zurück</a>
+</div>
+
+<script>
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 65; i++) {
+    const flake = document.createElement("div");
+    flake.className = "flake";
+
+    const size = Math.random() * 5 + 2;
+
+    flake.style.width = size + "px";
+    flake.style.height = size + "px";
+    flake.style.left = Math.random() * 100 + "%";
+    flake.style.animationDuration = (Math.random() * 5 + 3) + "s";
+    flake.style.animationDelay = -(Math.random() * 8) + "s";
+
+    snow.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
+
