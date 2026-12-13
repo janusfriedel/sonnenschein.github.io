@@ -1,1 +1,308 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schneeweißchen & Rosenrot</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #202124;
+    color: #F3E8E6;
+    font-family: Georgia, serif;
+}
+
+/* Kopfbereich */
+
+header {
+    text-align: center;
+    padding: 55px 20px 45px;
+    background: #681E36;
+    border-bottom: 3px solid #D6AD70;
+}
+
+header .decoration {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #D6AD70;
+    font-size: clamp(28px, 6vw, 43px);
+    font-weight: normal;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #F3E8E6;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* Hauptinhalt */
+
+.container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.intro {
+    text-align: center;
+    line-height: 1.8;
+    font-size: 17px;
+    margin-bottom: 40px;
+}
+
+.symbols {
+    text-align: center;
+    font-size: 42px;
+    margin: 30px 0;
+}
+
+/* Kapitel */
+
+.chapter {
+    background: #681E36;
+    border: 1px solid #D6AD70;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    line-height: 1.8;
+}
+
+.chapter h2 {
+    color: #D6AD70;
+    font-weight: normal;
+    font-size: 23px;
+    margin-top: 0;
+}
+
+.chapter p {
+    margin-bottom: 0;
+}
+
+/* Figuren */
+
+.characters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.character {
+    background: #303033;
+    border: 1px solid #76515e;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.character .icon {
+    font-size: 38px;
+}
+
+.character h3 {
+    color: #D6AD70;
+    font-weight: normal;
+}
+
+/* Zitat */
+
+.quote {
+    text-align: center;
+    color: #D6AD70;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.7;
+    padding: 30px 15px;
+}
+
+/* Zurück */
+
+.link {
+    display: block;
+    width: fit-content;
+    margin: 40px auto;
+    padding: 12px 25px;
+    background: #D6AD70;
+    border: 2px solid #202124;
+    border-radius: 10px;
+}
+
+.link a {
+    color: #202124;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    padding: 25px;
+}
+
+@media (max-width: 500px) {
+    .characters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .chapter {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="decoration">❄️ 🌹</div>
+    <h1>Schneeweißchen & Rosenrot</h1>
+    <p class="subtitle">Ein Märchen der Gebrüder Grimm</p>
+</header>
+
+<main class="container">
+
+    <div class="symbols">
+        ❄️ &nbsp; 🌹
+    </div>
+
+    <div class="intro">
+        Tief in einem Wald lebten einst zwei Schwestern.
+        Sie waren so unterschiedlich wie Schnee und eine rote Rose,
+        doch ihre Herzen waren voller Güte.
+        Dies ist ihre Geschichte.
+    </div>
+
+    <section class="chapter">
+        <h2>Ⅰ. Die beiden Schwestern</h2>
+
+        <p>
+        Vor langer Zeit lebten eine arme Witwe und ihre beiden
+        Töchter in einem kleinen Häuschen am Waldrand.
+        Die eine hieß Schneeweißchen, die andere Rosenrot.
+        Schneeweißchen war ruhig und besonnen, Rosenrot
+        dagegen lebhaft und verspielt.
+
+        Die beiden liebten einander sehr und halfen ihrer Mutter,
+        wo sie nur konnten. Oft liefen sie hinaus in den Wald,
+        spielten zwischen den Bäumen und sammelten Blumen.
+        </p>
+    </section>
+
+    <section class="chapter">
+        <h2>Ⅱ. Ein ungewöhnlicher Besucher</h2>
+
+        <p>
+        Eines kalten Winterabends klopfte es plötzlich an der Tür.
+        Draußen stand ein großer schwarzer Bär, der Schutz vor
+        der Kälte suchte.
+
+        Die Schwestern fürchteten sich zunächst, doch bald
+        gewöhnten sie sich an ihren neuen Besucher.
+        Sie spielten mit ihm, streichelten sein Fell und
+        verbrachten viele Abende gemeinsam.
+
+        Als der Frühling kam, verabschiedete sich der Bär
+        und verschwand wieder im Wald.
+        </p>
+    </section>
+
+    <section class="chapter">
+        <h2>Ⅲ. Das Geheimnis des Waldes</h2>
+
+        <p>
+        Im Laufe des Sommers begegneten die Schwestern
+        mehrmals einem kleinen Zwerg, der immer wieder in
+        Schwierigkeiten geriet.
+
+        Mit ihren guten Herzen halfen sie ihm jedes Mal.
+        Doch der Zwerg war undankbar und behandelte sie
+        schlecht.
+
+        Eines Tages trafen sie den Bären wieder.
+        Als dieser den Zwerg entdeckte, kam es zu einer
+        überraschenden Begegnung.
+        </p>
+    </section>
+
+    <section class="chapter">
+        <h2>Ⅳ. Die Wahrheit</h2>
+
+        <p>
+        Der Bär besiegte den Zwerg und plötzlich fiel dessen
+        Verkleidung von ihm ab. Zum Vorschein kam ein
+        wunderschöner Prinz.
+
+        Der Zwerg hatte ihn einst verzaubert und seines
+        Schatzes beraubt. Nun war der Zauber endlich gebrochen.
+
+        Der Prinz war überglücklich und dankte den beiden
+        Schwestern für ihre Güte.
+        </p>
+    </section>
+
+    <section class="chapter">
+        <h2>Ⅴ. Ein glückliches Ende</h2>
+
+        <p>
+        Bald darauf heiratete der Prinz Schneeweißchen.
+        Auch sein Bruder, der ebenfalls ein Prinz war,
+        lernte Rosenrot kennen und nahm sie zur Frau.
+
+        Die beiden Schwestern blieben einander immer
+        nahe. Und ihre Mutter durfte bis an ihr Lebensende
+        bei ihnen wohnen.
+
+        So fanden alle ihr Glück.
+        </p>
+    </section>
+
+    <div class="quote">
+        „Güte ist ein Schatz, den man nicht verlieren kann.“
+    </div>
+
+    <div class="characters">
+
+        <div class="character">
+            <div class="icon">❄️</div>
+            <h3>Schneeweißchen</h3>
+            <p>Ruhig, freundlich und fürsorglich.</p>
+        </div>
+
+        <div class="character">
+            <div class="icon">🌹</div>
+            <h3>Rosenrot</h3>
+            <p>Lebhaft, mutig und herzlich.</p>
+        </div>
+
+    </div>
+
+    <div class="symbols">
+        ❄️ 🌹 ❄️
+    </div>
+
+</main>
+
+<div class="link">
+    <a href="../kalender.html">Zurück zum Kalender</a>
+</div>
+
+<footer>
+    Ein Märchen der Gebrüder Grimm
+</footer>
+
+</body>
+</html>
+
