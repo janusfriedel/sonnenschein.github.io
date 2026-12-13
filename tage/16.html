@@ -1,1 +1,469 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weihnachts-Wordle</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #202124;
+    color: #F3E8E6;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    color: #D6AD70;
+    margin-top: 35px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #c9c0bd;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.game {
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+    padding: 15px;
+}
+
+.board {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 7px;
+    width: fit-content;
+    margin: 0 auto 30px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+}
+
+.tile {
+    width: 53px;
+    height: 53px;
+    border: 2px solid #66565c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: white;
+}
+
+.tile.filled {
+    border-color: #D6AD70;
+}
+
+.tile.correct {
+    background: #538b66;
+    border-color: #538b66;
+}
+
+.tile.present {
+    background: #c49a46;
+    border-color: #c49a46;
+}
+
+.tile.absent {
+    background: #444044;
+    border-color: #444044;
+}
+
+/* Tastatur */
+
+.keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.key {
+    flex: 1;
+    max-width: 38px;
+    height: 52px;
+    border: none;
+    border-radius: 5px;
+    background: #68525a;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.key.wide {
+    max-width: 65px;
+    font-size: 12px;
+}
+
+.key.correct {
+    background: #538b66;
+}
+
+.key.present {
+    background: #c49a46;
+}
+
+.key.absent {
+    background: #444044;
+}
+
+.key:active {
+    transform: scale(.93);
+}
+
+/* Nachricht */
+
+.message {
+    min-height: 35px;
+    margin: 20px 0;
+    color: #D6AD70;
+    font-weight: bold;
+}
+
+.restart {
+    display: none;
+    background: #681E36;
+    color: #F3E8E6;
+    border: 2px solid #D6AD70;
+    border-radius: 8px;
+    padding: 12px 25px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.restart:hover {
+    background: #84314d;
+}
+
+.legend {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 35px;
+    line-height: 2;
+}
+
+@media (max-width: 370px) {
+    .tile {
+        width: 45px;
+        height: 45px;
+    }
+
+    .key {
+        height: 45px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>❄ WEIHNACHTS-WORDLE ❄</h1>
+<p class="subtitle">
+    Errate das geheime Weihnachtswort!
+    <br>
+    Du hast 6 Versuche.
+</p>
+
+<div class="game">
+
+    <div class="board" id="board"></div>
+
+    <div class="keyboard" id="keyboard">
+
+        <div class="keyboard-row">
+            <button class="key">Q</button>
+            <button class="key">W</button>
+            <button class="key">E</button>
+            <button class="key">R</button>
+            <button class="key">T</button>
+            <button class="key">Z</button>
+            <button class="key">U</button>
+            <button class="key">I</button>
+            <button class="key">O</button>
+            <button class="key">P</button>
+        </div>
+
+        <div class="keyboard-row">
+            <button class="key">A</button>
+            <button class="key">S</button>
+            <button class="key">D</button>
+            <button class="key">F</button>
+            <button class="key">G</button>
+            <button class="key">H</button>
+            <button class="key">J</button>
+            <button class="key">K</button>
+            <button class="key">L</button>
+        </div>
+
+        <div class="keyboard-row">
+            <button class="key wide" data-action="enter">ENTER</button>
+            <button class="key">Y</button>
+            <button class="key">X</button>
+            <button class="key">C</button>
+            <button class="key">V</button>
+            <button class="key">B</button>
+            <button class="key">N</button>
+            <button class="key">M</button>
+            <button class="key wide" data-action="delete">⌫</button>
+        </div>
+
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <button class="restart" id="restart" onclick="newGame()">
+        Neues Spiel
+    </button>
+
+    <div class="legend">
+        🟩 Richtiger Buchstabe<br>
+        🟨 Buchstabe an falscher Stelle<br>
+        ⬛ Buchstabe nicht enthalten
+    </div>
+
+</div>
+
+<script>
+const words = [
+    "KERZE",
+    "STERN",
+    "ENGEL",
+    "TANNE",
+    "NACHT",
+    "KRANZ",
+    "ZWEIG",
+    "LEISE"
+];
+
+let solution;
+let currentGuess;
+let guesses;
+let gameOver;
+
+const board = document.getElementById("board");
+const message = document.getElementById("message");
+const restartButton = document.getElementById("restart");
+
+// Spielfeld erstellen
+function createBoard() {
+    board.innerHTML = "";
+
+    for (let i = 0; i < 6; i++) {
+        const row = document.createElement("div");
+        row.className = "row";
+
+        for (let j = 0; j < 5; j++) {
+            const tile = document.createElement("div");
+            tile.className = "tile";
+            row.appendChild(tile);
+        }
+
+        board.appendChild(row);
+    }
+}
+
+// Neues Spiel starten
+function newGame() {
+    solution = words[Math.floor(Math.random() * words.length)];
+    currentGuess = "";
+    guesses = [];
+    gameOver = false;
+
+    message.textContent = "";
+    restartButton.style.display = "none";
+
+    document.querySelectorAll(".key").forEach(key => {
+        key.classList.remove("correct", "present", "absent");
+        key.disabled = false;
+    });
+
+    createBoard();
+    updateBoard();
+}
+
+// Spielfeld aktualisieren
+function updateBoard() {
+    const rows = board.querySelectorAll(".row");
+
+    for (let i = 0; i < 6; i++) {
+        const tiles = rows[i].querySelectorAll(".tile");
+
+        for (let j = 0; j < 5; j++) {
+            const tile = tiles[j];
+
+            tile.textContent = "";
+            tile.className = "tile";
+
+            if (guesses[i]) {
+                tile.textContent = guesses[i].word[j];
+                tile.classList.add(guesses[i].result[j]);
+            } else if (i === guesses.length && currentGuess[j]) {
+                tile.textContent = currentGuess[j];
+                tile.classList.add("filled");
+            }
+        }
+    }
+}
+
+// Buchstaben eingeben
+function addLetter(letter) {
+    if (gameOver || currentGuess.length >= 5) return;
+
+    currentGuess += letter;
+    updateBoard();
+}
+
+// Buchstaben entfernen
+function deleteLetter() {
+    if (gameOver) return;
+
+    currentGuess = currentGuess.slice(0, -1);
+    updateBoard();
+}
+
+// Wort überprüfen
+function submitGuess() {
+    if (gameOver) return;
+
+    if (currentGuess.length !== 5) {
+        message.textContent = "Das Wort muss 5 Buchstaben haben!";
+        return;
+    }
+
+    const result = Array(5).fill("absent");
+    const remaining = {};
+
+    // Zuerst richtige Positionen markieren
+    for (let i = 0; i < 5; i++) {
+        if (currentGuess[i] === solution[i]) {
+            result[i] = "correct";
+        } else {
+            remaining[solution[i]] = (remaining[solution[i]] || 0) + 1;
+        }
+    }
+
+    // Danach falsche Positionen prüfen
+    for (let i = 0; i < 5; i++) {
+        if (result[i] === "correct") continue;
+
+        const letter = currentGuess[i];
+
+        if (remaining[letter] > 0) {
+            result[i] = "present";
+            remaining[letter]--;
+        }
+    }
+
+    guesses.push({
+        word: currentGuess,
+        result: result
+    });
+
+    // Tastaturfarben aktualisieren
+    const keys = document.querySelectorAll(".key:not(.wide)");
+
+    keys.forEach(key => {
+        const letter = key.textContent;
+        const index = currentGuess.indexOf(letter);
+
+        if (index !== -1) {
+            const status = result[index];
+
+            if (
+                status === "correct" ||
+                (status === "present" && !key.classList.contains("correct"))
+            ) {
+                key.classList.remove("absent", "present");
+                key.classList.add(status);
+            } else if (
+                status === "absent" &&
+                !key.classList.contains("correct") &&
+                !key.classList.contains("present")
+            ) {
+                key.classList.add("absent");
+            }
+        }
+    });
+
+    const won = currentGuess === solution;
+
+    currentGuess = "";
+    updateBoard();
+
+    if (won) {
+        endGame("🎄 Richtig! Du hast das Weihnachtswort gefunden!");
+    } else if (guesses.length === 6) {
+        endGame("Leider verloren! Das Wort war: " + solution);
+    } else {
+        message.textContent = "Versuche: " + guesses.length + " / 6";
+    }
+}
+
+// Spiel beenden
+function endGame(text) {
+    gameOver = true;
+    message.textContent = text;
+    restartButton.style.display = "inline-block";
+}
+
+// Tastatur
+document.getElementById("keyboard").addEventListener("click", event => {
+    const key = event.target.closest("button");
+    if (!key || gameOver) return;
+
+    if (key.dataset.action === "enter") {
+        submitGuess();
+    } else if (key.dataset.action === "delete") {
+        deleteLetter();
+    } else {
+        addLetter(key.textContent);
+    }
+});
+
+// PC-Tastatur
+document.addEventListener("keydown", event => {
+    if (gameOver) return;
+
+    if (event.key === "Enter") {
+        submitGuess();
+    } else if (event.key === "Backspace") {
+        deleteLetter();
+    } else if (/^[a-zA-Z]$/.test(event.key)) {
+        addLetter(event.key.toUpperCase());
+    }
+});
+
+// Start
+newGame();
+
+</script>
+
+</body>
+</html>
+
