@@ -183,10 +183,8 @@ h1 {
 
 <body>
 
-<h1>❄ WEIHNACHTS-WORDLE ❄</h1>
+<h1>WORDLE</h1>
 <p class="subtitle">
-    Errate das geheime Weihnachtswort!
-    <br>
     Du hast 6 Versuche.
 </p>
 
@@ -251,14 +249,7 @@ h1 {
 
 <script>
 const words = [
-    "KERZE",
-    "STERN",
-    "ENGEL",
-    "TANNE",
-    "NACHT",
-    "KRANZ",
-    "ZWEIG",
-    "LEISE"
+    "SONNE"
 ];
 
 let solution;
@@ -417,7 +408,7 @@ function submitGuess() {
     updateBoard();
 
     if (won) {
-        endGame("🎄 Richtig! Du hast das Weihnachtswort gefunden!");
+        endGame("Richtig! Du hast das Wort gefunden!");
     } else if (guesses.length === 6) {
         endGame("Leider verloren! Das Wort war: " + solution);
     } else {
