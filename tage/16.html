@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weihnachts-Wordle</title>
+<title>Wordle</title>
 
 <style>
 * {
@@ -85,8 +85,6 @@ h1 {
     border-color: #444044;
 }
 
-/* Tastatur */
-
 .keyboard {
     display: flex;
     flex-direction: column;
@@ -136,8 +134,6 @@ h1 {
     transform: scale(.93);
 }
 
-/* Nachricht */
-
 .message {
     min-height: 35px;
     margin: 20px 0;
@@ -160,11 +156,17 @@ h1 {
     background: #84314d;
 }
 
-.legend {
-    color: #aaa;
-    font-size: 12px;
-    margin-top: 35px;
-    line-height: 2;
+.link {
+    margin-top: 25px;
+}
+
+.link a {
+    color: #D6AD70;
+    text-decoration: none;
+}
+
+.link a:hover {
+    text-decoration: underline;
 }
 
 @media (max-width: 370px) {
@@ -184,9 +186,7 @@ h1 {
 <body>
 
 <h1>WORDLE</h1>
-<p class="subtitle">
-    Du hast 6 Versuche.
-</p>
+<p class="subtitle">Du hast 6 Versuche.</p>
 
 <div class="game">
 
@@ -235,21 +235,23 @@ h1 {
 
     <div class="message" id="message"></div>
 
+    <button class="restart" id="restart">
+        Nochmal spielen
+    </button>
+
     <div class="link">
         <a href="../kalender.html">Zurück</a>
     </div>
-    
+
 </div>
 
 <script>
-const words = [
-    "SONNE"
-];
 
-let solution;
-let currentGuess;
-let guesses;
-let gameOver;
+const solution = "SONNE";
+
+let currentGuess = "";
+let guesses = [];
+let gameOver = false;
 
 const board = document.getElementById("board");
 const message = document.getElementById("message");
@@ -273,9 +275,8 @@ function createBoard() {
     }
 }
 
-// Neues Spiel starten
+// Neues Spiel
 function newGame() {
-    solution = words[Math.floor(Math.random() * words.length)];
     currentGuess = "";
     guesses = [];
     gameOver = false;
@@ -285,7 +286,6 @@ function newGame() {
 
     document.querySelectorAll(".key").forEach(key => {
         key.classList.remove("correct", "present", "absent");
-        key.disabled = false;
     });
 
     createBoard();
@@ -320,7 +320,8 @@ function updateBoard() {
 function addLetter(letter) {
     if (gameOver || currentGuess.length >= 5) return;
 
-    currentGuess += letter;
+    currentGuess += letter.toUpperCase();
+    message.textContent = "";
     updateBoard();
 }
 
@@ -329,7 +330,64 @@ function deleteLetter() {
     if (gameOver) return;
 
     currentGuess = currentGuess.slice(0, -1);
+    message.textContent = "";
     updateBoard();
+}
+
+// Wort auswerten
+function checkWord(word) {
+    const result = Array(5).fill("absent");
+    const remaining = {};
+
+    // Richtige Positionen
+    for (let i = 0; i < 5; i++) {
+        if (word[i] === solution[i]) {
+            result[i] = "correct";
+        } else {
+            remaining[solution[i]] =
+                (remaining[solution[i]] || 0) + 1;
+        }
+    }
+
+    // Richtige Buchstaben an falscher Position
+    for (let i = 0; i < 5; i++) {
+        if (result[i] === "correct") continue;
+
+        const letter = word[i];
+
+        if (remaining[letter] > 0) {
+            result[i] = "present";
+            remaining[letter]--;
+        }
+    }
+
+    return result;
+}
+
+// Tastaturfarben aktualisieren
+function updateKeyboard(word, result) {
+    const priority = {
+        absent: 1,
+        present: 2,
+        correct: 3
+    };
+
+    for (let i = 0; i < 5; i++) {
+        const letter = word[i];
+
+        const key = [...document.querySelectorAll(".key")]
+            .find(k => k.textContent === letter && !k.dataset.action);
+
+        if (!key) continue;
+
+        const oldStatus = ["correct", "present", "absent"]
+            .find(status => key.classList.contains(status));
+
+        if (!oldStatus || priority[result[i]] > priority[oldStatus]) {
+            key.classList.remove("correct", "present", "absent");
+            key.classList.add(result[i]);
+        }
+    }
 }
 
 // Wort überprüfen
@@ -341,60 +399,14 @@ function submitGuess() {
         return;
     }
 
-    const result = Array(5).fill("absent");
-    const remaining = {};
-
-    // Zuerst richtige Positionen markieren
-    for (let i = 0; i < 5; i++) {
-        if (currentGuess[i] === solution[i]) {
-            result[i] = "correct";
-        } else {
-            remaining[solution[i]] = (remaining[solution[i]] || 0) + 1;
-        }
-    }
-
-    // Danach falsche Positionen prüfen
-    for (let i = 0; i < 5; i++) {
-        if (result[i] === "correct") continue;
-
-        const letter = currentGuess[i];
-
-        if (remaining[letter] > 0) {
-            result[i] = "present";
-            remaining[letter]--;
-        }
-    }
+    const result = checkWord(currentGuess);
 
     guesses.push({
         word: currentGuess,
         result: result
     });
 
-    // Tastaturfarben aktualisieren
-    const keys = document.querySelectorAll(".key:not(.wide)");
-
-    keys.forEach(key => {
-        const letter = key.textContent;
-        const index = currentGuess.indexOf(letter);
-
-        if (index !== -1) {
-            const status = result[index];
-
-            if (
-                status === "correct" ||
-                (status === "present" && !key.classList.contains("correct"))
-            ) {
-                key.classList.remove("absent", "present");
-                key.classList.add(status);
-            } else if (
-                status === "absent" &&
-                !key.classList.contains("correct") &&
-                !key.classList.contains("present")
-            ) {
-                key.classList.add("absent");
-            }
-        }
-    });
+    updateKeyboard(currentGuess, result);
 
     const won = currentGuess === solution;
 
@@ -417,9 +429,10 @@ function endGame(text) {
     restartButton.style.display = "inline-block";
 }
 
-// Tastatur
+// Bildschirmtastatur
 document.getElementById("keyboard").addEventListener("click", event => {
     const key = event.target.closest("button");
+
     if (!key || gameOver) return;
 
     if (key.dataset.action === "enter") {
@@ -444,6 +457,9 @@ document.addEventListener("keydown", event => {
     }
 });
 
+// Neustart
+restartButton.addEventListener("click", newGame);
+
 // Start
 newGame();
 
@@ -451,4 +467,3 @@ newGame();
 
 </body>
 </html>
-
