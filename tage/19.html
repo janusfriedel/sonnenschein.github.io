@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Schneeweißchen und Rosenrot</title>
+<title>Türchen 9 – Wintermärchen</title>
 
 <style>
 * {
@@ -14,478 +14,95 @@
 body {
     margin: 0;
     background: #202124;
-    font-family: Arial, sans-serif;
-    text-align: center;
-}
-
-/* Winterlandschaft */
-
-.bild {
-    background: #681E36;
-    padding: 40px 0;
-    display: flex;
-    justify-content: center;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
 }
 
 .scene {
-    width: 360px;
-    height: 390px;
-    max-width: 95vw;
     position: relative;
+    width: 100%;
+    min-height: 100vh;
     overflow: hidden;
-    border-radius: 15px;
-    background: linear-gradient(#526b82, #a9c5d0 75%, #e7eeee);
-    box-shadow: inset 0 0 40px rgba(255,255,255,.3);
+    isolation: isolate;
 }
 
-/* Mond */
-
-.moon {
+/* EIGENES FOTO */
+.photo {
     position: absolute;
-    top: 35px;
-    right: 55px;
-    width: 43px;
-    height: 43px;
-    background: #fff1c9;
-    border-radius: 50%;
-    box-shadow: 0 0 30px rgba(255,241,201,.5);
+    inset: 0;
+    z-index: -2;
+    background-image: url("amelie.jpeg");
+    background-size: cover;
+    background-position: center;
 }
 
-/* Berge */
-
-.mountain {
+/* Leichte Abdunklung */
+.scene::after {
+    content: "";
     position: absolute;
-    bottom: 85px;
-    width: 230px;
-    height: 170px;
-    background: #dce8e9;
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 15, 25, 0.08),
+        transparent 60%,
+        rgba(20, 15, 25, 0.15)
+    );
+    z-index: -1;
+    pointer-events: none;
 }
 
-.mountain.one {
-    left: -100px;
-}
-
-.mountain.two {
-    right: -100px;
-    height: 210px;
-}
-
-/* Tannen */
-
+/* TANNEN */
 .tree {
     position: absolute;
     bottom: 65px;
-    width: 65px;
-    height: 160px;
-}
-
-.tree::before {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    border-left: 35px solid transparent;
-    border-right: 35px solid transparent;
-    border-bottom: 150px solid #315c50;
-}
-
-.tree::after {
-    content: "";
-    position: absolute;
-    bottom: -5px;
-    left: 28px;
-    width: 10px;
-    height: 35px;
-    background: #624637;
+    width: clamp(110px, 22vw, 260px);
+    height: 75%;
+    max-height: 650px;
+    z-index: 2;
+    pointer-events: none;
 }
 
 .tree.left {
-    left: 5px;
-    transform: scale(.8);
+    left: -15px;
 }
 
 .tree.right {
-    right: 5px;
+    right: -15px;
+    transform: scaleX(-1);
 }
 
-/* Hütte */
-
-.house {
-    position: absolute;
-    bottom: 90px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 85px;
-    height: 65px;
-    background: #754d47;
-    z-index: 1;
+.tree svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
 }
 
-.house-roof {
-    position: absolute;
-    top: -38px;
-    left: -12px;
-    width: 110px;
-    height: 45px;
-    background: #39434c;
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.house-window {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    width: 20px;
-    height: 23px;
-    background: #ffdd91;
-    box-shadow: 0 0 15px #ffcb71;
-}
-
-.house-door {
-    position: absolute;
-    right: 12px;
-    bottom: 0;
-    width: 22px;
-    height: 35px;
-    background: #42302c;
-}
-
-/* Schneeboden */
-
+/* SCHNEE AM BODEN */
 .ground {
     position: absolute;
-    z-index: 2;
-    bottom: -25px;
-    left: -10%;
-    width: 120%;
-    height: 105px;
-    background: #f0f5f4;
-    border-radius: 50% 50% 0 0;
-}
-
-/* Schwestern */
-
-.girl {
-    position: absolute;
-    bottom: 35px;
-    width: 90px;
-    height: 175px;
-    z-index: 4;
-    animation: sway 3s ease-in-out infinite;
-}
-
-/* Positionen */
-
-.snow-white {
-    left: 105px;
-}
-
-.rose-red {
-    right: 45px;
-    animation-delay: 1.5s;
-}
-
-/* Köpfe */
-
-.head {
-    position: absolute;
-    top: 5px;
-    left: 22px;
-    width: 47px;
-    height: 52px;
-    background: #f4d5ba;
-    border-radius: 45% 45% 48% 48%;
-    z-index: 3;
-}
-
-/* Haare */
-
-.hair {
-    position: absolute;
-    top: -5px;
-    left: 17px;
-    width: 57px;
-    height: 60px;
-    border-radius: 45% 45% 35% 35%;
-    z-index: 2;
-}
-
-.snow-white .hair {
-    background: #e8e4df;
-}
-
-.rose-red .hair {
-    background: #743d32;
-}
-
-/* Augen */
-
-.eye {
-    position: absolute;
-    top: 22px;
-    width: 4px;
-    height: 5px;
-    background: #44352e;
-    border-radius: 50%;
-    z-index: 4;
-}
-
-.eye.one {
-    left: 12px;
-}
-
-.eye.two {
-    left: 31px;
-}
-
-/* Körper */
-
-.coat {
-    position: absolute;
-    top: 53px;
-    left: 12px;
-    width: 67px;
-    height: 90px;
-    border-radius: 18px 18px 8px 8px;
-    z-index: 2;
-}
-
-.snow-white .coat {
-    background: #668da9;
-}
-
-.rose-red .coat {
-    background: #9d4250;
-}
-
-/* Kragen */
-
-.coat::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 12px;
-    width: 43px;
-    height: 15px;
-    background: #e9e4dc;
-    clip-path: polygon(0 0, 50% 100%, 100% 0);
-}
-
-/* Knopf */
-
-.coat::after {
-    content: "•";
-    position: absolute;
-    top: 25px;
-    left: 30px;
-    color: #e8d5a5;
-    font-size: 15px;
-    line-height: 20px;
-}
-
-/* Arme */
-
-.arm {
-    position: absolute;
-    top: 72px;
-    width: 12px;
-    height: 55px;
-    border-radius: 10px;
-    transform-origin: top center;
-    z-index: 1;
-}
-
-.snow-white .arm {
-    background: #668da9;
-}
-
-.rose-red .arm {
-    background: #9d4250;
-}
-
-.arm.left {
-    left: 5px;
-    transform: rotate(25deg);
-}
-
-.arm.right {
-    right: 5px;
-    transform: rotate(-25deg);
-}
-
-/* Beine */
-
-.leg {
-    position: absolute;
-    top: 135px;
-    width: 13px;
-    height: 25px;
-    background: #403c42;
-    border-radius: 5px;
-    z-index: 3;
-}
-
-.leg.left {
-    left: 30px;
-}
-
-.leg.right {
-    left: 49px;
-}
-
-/* Schuhe */
-
-.leg::after {
-    content: "";
-    position: absolute;
-    bottom: -3px;
-    left: -4px;
-    width: 21px;
-    height: 9px;
-    background: #44342f;
-    border-radius: 8px;
-}
-
-/* Bewegung der Schwestern */
-
-@keyframes sway {
-    0%, 100% {
-        margin-top: 0;
-    }
-
-    50% {
-        margin-top: -4px;
-    }
-}
-
-/* Bär */
-
-.bear {
-    position: absolute;
-    bottom: 37px;
-    left: 8px;
-    width: 95px;
-    height: 85px;
-    z-index: 3;
-    animation: bearMove 4s ease-in-out infinite;
-}
-
-.bear-body {
-    position: absolute;
     bottom: 0;
-    left: 10px;
-    width: 75px;
-    height: 60px;
-    background: #79513a;
-    border-radius: 50% 50% 35% 35%;
-}
-
-.bear-head {
-    position: absolute;
-    top: 0;
-    left: 27px;
-    width: 48px;
-    height: 48px;
-    background: #79513a;
-    border-radius: 50%;
-    z-index: 2;
-}
-
-/* Ohren */
-
-.bear-head::before,
-.bear-head::after {
-    content: "";
-    position: absolute;
-    top: -5px;
-    width: 17px;
-    height: 17px;
-    background: #79513a;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 5px #b88d70;
-}
-
-.bear-head::before {
     left: 0;
-}
-
-.bear-head::after {
-    right: 0;
-}
-
-/* Bärengesicht */
-
-.bear-face {
-    position: absolute;
-    bottom: 6px;
-    left: 13px;
-    width: 22px;
-    height: 17px;
-    background: #d6b49b;
-    border-radius: 50%;
-}
-
-.bear-face::before {
-    content: "";
-    position: absolute;
-    top: -9px;
-    left: 8px;
-    width: 7px;
-    height: 6px;
-    background: #302722;
-    border-radius: 50%;
-}
-
-.bear-eye {
-    position: absolute;
-    top: 18px;
-    left: 10px;
-    width: 5px;
-    height: 5px;
-    background: #241e1b;
-    border-radius: 50%;
-    box-shadow: 18px 0 #241e1b;
-}
-
-/* Bärenarme */
-
-.bear-arm {
-    position: absolute;
-    top: 34px;
-    width: 24px;
-    height: 17px;
-    background: #79513a;
-    border-radius: 50%;
+    width: 100%;
+    height: 125px;
     z-index: 3;
+    background:
+        radial-gradient(ellipse at 15% 15%, #fff 0%, #f5f0f3 60%, transparent 62%),
+        radial-gradient(ellipse at 65% 35%, #fff 0%, #eee9f0 60%, transparent 62%),
+        linear-gradient(to bottom, #f8f5f7, #dcd5e0);
+    clip-path: polygon(
+        0 25%, 10% 12%, 20% 28%, 32% 15%,
+        45% 30%, 57% 12%, 70% 27%,
+        85% 13%, 100% 25%, 100% 100%, 0 100%
+    );
 }
 
-.bear-arm.left {
-    left: -2px;
-    transform: rotate(-25deg);
-}
-
-.bear-arm.right {
-    right: -2px;
-    transform: rotate(25deg);
-}
-
-@keyframes bearMove {
-    0%, 100% {
-        transform: rotate(0deg);
-    }
-
-    50% {
-        transform: rotate(2deg);
-    }
-}
-
-/* Schneeflocken */
-
+/* SCHNEEFLÖCKCHEN */
 .snow {
     position: absolute;
     inset: 0;
-    z-index: 6;
+    z-index: 4;
     pointer-events: none;
+    overflow: hidden;
 }
 
 .flake {
@@ -493,49 +110,30 @@ body {
     top: -15px;
     background: white;
     border-radius: 50%;
-    opacity: .9;
+    opacity: 0.85;
+    box-shadow: 0 0 6px rgba(255,255,255,0.7);
     animation: fall linear infinite;
 }
 
 @keyframes fall {
-    from {
-        transform: translateY(-20px);
+    0% {
+        transform: translate3d(0, -20px, 0);
     }
-
-    to {
-        transform: translateY(420px);
+    100% {
+        transform: translate3d(45px, 110vh, 0);
     }
 }
 
-/* Zurück-Link */
-
-.link {
-    display: inline-block;
-    background: #D6AD70;
-    padding: 10px 20px;
-    border: 2px solid #202124;
-    border-radius: 10px;
-    margin-top: 30px;
-}
-
-.link a {
-    color: #202124;
-    text-decoration: none;
-}
-
-/* Kleine Bildschirme */
-
-@media (max-width: 380px) {
-    .snow-white {
-        left: 95px;
+/* MOBILE */
+@media(max-width: 600px) {
+    .tree {
+        width: 125px;
+        height: 55%;
+        bottom: 55px;
     }
 
-    .rose-red {
-        right: 20px;
-    }
-
-    .bear {
-        left: -5px;
+    .ground {
+        height: 95px;
     }
 }
 </style>
@@ -543,103 +141,107 @@ body {
 
 <body>
 
-<div class="bild">
 <div class="scene">
 
-    <div class="moon"></div>
+    <!-- DEIN FOTO -->
+    <div class="photo"></div>
 
-    <div class="mountain one"></div>
-    <div class="mountain two"></div>
+    <!-- LINKE TANNE -->
+    <div class="tree left">
+        <svg viewBox="0 0 200 600"
+             preserveAspectRatio="xMinYMax meet">
+            <path d="M95 600 L95 120"
+                  stroke="#49352e" stroke-width="15"/>
 
-    <div class="tree left"></div>
-    <div class="tree right"></div>
+            <g fill="#183c32">
+                <path d="M95 0 L15 160 L65 145 L5 245
+                         L65 225 L0 330 L75 300 L15 410
+                         L95 375 L180 410 L115 300
+                         L195 330 L125 225 L190 245
+                         L125 145 L175 160 Z"/>
+                <path d="M95 110 L25 255 L75 235 L10 350
+                         L75 320 L20 440 L95 400
+                         L170 440 L115 320 L180 350
+                         L115 235 L165 255 Z"
+                      fill="#24513e"/>
+            </g>
 
-    <!-- Hütte -->
-    <div class="house">
-        <div class="house-roof"></div>
-        <div class="house-window"></div>
-        <div class="house-door"></div>
+            <g fill="#f5f1f3">
+                <path d="M95 0 L55 85 L85 75 L40 150
+                         L75 130 L20 235 L75 200
+                         L95 160 L115 200 L170 235
+                         L115 130 L150 150 L105 75
+                         L135 85 Z"/>
+                <path d="M75 235 L10 350 L65 320
+                         L95 285 L125 320 L180 350
+                         L115 235 L95 265 Z"/>
+                <path d="M75 320 L20 440 L95 400
+                         L170 440 L115 320 L95 350 Z"/>
+            </g>
+        </svg>
     </div>
 
-    <!-- Schneeweißchen -->
-    <div class="girl snow-white">
+    <!-- RECHTE TANNE -->
+    <div class="tree right">
+        <svg viewBox="0 0 200 600"
+             preserveAspectRatio="xMinYMax meet">
+            <path d="M95 600 L95 120"
+                  stroke="#49352e" stroke-width="15"/>
 
-        <div class="hair"></div>
+            <g fill="#183c32">
+                <path d="M95 0 L15 160 L65 145 L5 245
+                         L65 225 L0 330 L75 300 L15 410
+                         L95 375 L180 410 L115 300
+                         L195 330 L125 225 L190 245
+                         L125 145 L175 160 Z"/>
+                <path d="M95 110 L25 255 L75 235 L10 350
+                         L75 320 L20 440 L95 400
+                         L170 440 L115 320 L180 350
+                         L115 235 L165 255 Z"
+                      fill="#24513e"/>
+            </g>
 
-        <div class="head">
-            <div class="eye one"></div>
-            <div class="eye two"></div>
-        </div>
-
-        <div class="arm left"></div>
-        <div class="arm right"></div>
-
-        <div class="coat"></div>
-
-        <div class="leg left"></div>
-        <div class="leg right"></div>
-
+            <g fill="#f5f1f3">
+                <path d="M95 0 L55 85 L85 75 L40 150
+                         L75 130 L20 235 L75 200
+                         L95 160 L115 200 L170 235
+                         L115 130 L150 150 L105 75
+                         L135 85 Z"/>
+                <path d="M75 235 L10 350 L65 320
+                         L95 285 L125 320 L180 350
+                         L115 235 L95 265 Z"/>
+                <path d="M75 320 L20 440 L95 400
+                         L170 440 L115 320 L95 350 Z"/>
+            </g>
+        </svg>
     </div>
 
-    <!-- Rosenrot -->
-    <div class="girl rose-red">
-
-        <div class="hair"></div>
-
-        <div class="head">
-            <div class="eye one"></div>
-            <div class="eye two"></div>
-        </div>
-
-        <div class="arm left"></div>
-        <div class="arm right"></div>
-
-        <div class="coat"></div>
-
-        <div class="leg left"></div>
-        <div class="leg right"></div>
-
-    </div>
-
-    <!-- Bär -->
-    <div class="bear">
-
-        <div class="bear-body"></div>
-
-        <div class="bear-arm left"></div>
-        <div class="bear-arm right"></div>
-
-        <div class="bear-head">
-            <div class="bear-eye"></div>
-            <div class="bear-face"></div>
-        </div>
-
-    </div>
-
+    <!-- SCHNEE AM BODEN -->
     <div class="ground"></div>
+
+    <!-- FALLENDER SCHNEE -->
     <div class="snow" id="snow"></div>
 
-</div>
-</div>
-
-<div class="link">
-    <a href="../kalender.html">Zurück</a>
 </div>
 
 <script>
 const snow = document.getElementById("snow");
 
-for (let i = 0; i < 65; i++) {
+for (let i = 0; i < 90; i++) {
     const flake = document.createElement("div");
     flake.className = "flake";
 
     const size = Math.random() * 5 + 2;
 
+    flake.style.left = Math.random() * 100 + "%";
     flake.style.width = size + "px";
     flake.style.height = size + "px";
-    flake.style.left = Math.random() * 100 + "%";
-    flake.style.animationDuration = (Math.random() * 5 + 3) + "s";
-    flake.style.animationDelay = -(Math.random() * 8) + "s";
+    flake.style.animationDuration =
+        (Math.random() * 8 + 5) + "s";
+    flake.style.animationDelay =
+        (-Math.random() * 15) + "s";
+    flake.style.opacity =
+        Math.random() * 0.7 + 0.3;
 
     snow.appendChild(flake);
 }
