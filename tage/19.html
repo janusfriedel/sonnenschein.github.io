@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Türchen 9 – Wintermärchen</title>
+<title>Amelie</title>
 
 <style>
 * {
@@ -14,95 +14,187 @@
 body {
     margin: 0;
     background: #202124;
-    font-family: Georgia, serif;
-    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* Landschaft */
+
+.bild {
+    background: #681E36;
+    width: 100%;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
 }
 
 .scene {
+    width: 340px;
+    height: 390px;
+    max-width: 90vw;
     position: relative;
-    width: 100%;
-    min-height: 100vh;
     overflow: hidden;
-    isolation: isolate;
-}
+    border-radius: 15px;
 
-/* EIGENES FOTO */
-.photo {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background-image: url("amelie.jpeg");
+    /* DEIN FOTO */
+    background-image: url("../img/amelie.jpeg");
     background-size: cover;
     background-position: center;
 }
 
 /* Leichte Abdunklung */
-.scene::after {
+
+.scene::before {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
         to bottom,
-        rgba(20, 15, 25, 0.08),
-        transparent 60%,
-        rgba(20, 15, 25, 0.15)
+        rgba(20,30,40,0.15),
+        rgba(20,30,40,0.05) 55%,
+        rgba(20,30,40,0.2)
     );
-    z-index: -1;
-    pointer-events: none;
+    z-index: 1;
 }
 
-/* TANNEN */
+/* Tannen */
+
 .tree {
     position: absolute;
-    bottom: 65px;
-    width: clamp(110px, 22vw, 260px);
-    height: 75%;
-    max-height: 650px;
+    bottom: 45px;
+    width: 0;
+    height: 0;
+    border-left: 48px solid transparent;
+    border-right: 48px solid transparent;
+    border-bottom: 150px solid #173d35;
+    z-index: 3;
+    filter: drop-shadow(2px 3px 3px rgba(0,0,0,0.3));
+}
+
+.tree::before {
+    content: "";
+    position: absolute;
+    top: 45px;
+    left: -38px;
+    border-left: 38px solid transparent;
+    border-right: 38px solid transparent;
+    border-bottom: 110px solid #245344;
+}
+
+.tree::after {
+    content: "";
+    position: absolute;
+    top: 90px;
+    left: -28px;
+    border-left: 28px solid transparent;
+    border-right: 28px solid transparent;
+    border-bottom: 75px solid #31634d;
+}
+
+.tree-left {
+    left: -30px;
+    transform: scale(1.1);
+}
+
+.tree-right {
+    right: -30px;
+    transform: scale(1.25);
+}
+
+/* Baumstämme */
+
+.trunk {
+    position: absolute;
+    bottom: 30px;
+    width: 15px;
+    height: 35px;
+    background: #543b2c;
     z-index: 2;
-    pointer-events: none;
 }
 
-.tree.left {
-    left: -15px;
+.trunk-left {
+    left: 52px;
 }
 
-.tree.right {
-    right: -15px;
-    transform: scaleX(-1);
+.trunk-right {
+    right: 52px;
 }
 
-.tree svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
+/* Schnee auf dem Boden */
 
-/* SCHNEE AM BODEN */
 .ground {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 125px;
-    z-index: 3;
-    background:
-        radial-gradient(ellipse at 15% 15%, #fff 0%, #f5f0f3 60%, transparent 62%),
-        radial-gradient(ellipse at 65% 35%, #fff 0%, #eee9f0 60%, transparent 62%),
-        linear-gradient(to bottom, #f8f5f7, #dcd5e0);
-    clip-path: polygon(
-        0 25%, 10% 12%, 20% 28%, 32% 15%,
-        45% 30%, 57% 12%, 70% 27%,
-        85% 13%, 100% 25%, 100% 100%, 0 100%
-    );
+    bottom: -30px;
+    left: -10%;
+    width: 120%;
+    height: 95px;
+    background: linear-gradient(#ffffff, #dce9ec);
+    border-radius: 50% 50% 0 0;
+    z-index: 4;
 }
 
-/* SCHNEEFLÖCKCHEN */
+/* Schnee auf den Tannen */
+
+.snow-cap {
+    position: absolute;
+    height: 5px;
+    background: #f5fbff;
+    border-radius: 50%;
+    z-index: 4;
+}
+
+.cap-left {
+    bottom: 192px;
+    left: 3px;
+    width: 48px;
+    transform: rotate(-15deg);
+}
+
+.cap-right {
+    bottom: 218px;
+    right: 0;
+    width: 55px;
+    transform: rotate(15deg);
+}
+
+/* Weihnachtslichter */
+
+.lights {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 5;
+}
+
+.light {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffe6a1;
+    box-shadow: 0 0 12px #ffe6a1;
+    animation: glow 1.5s infinite alternate;
+}
+
+.light:nth-child(even) {
+    animation-delay: .7s;
+}
+
+@keyframes glow {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+/* Schneeflocken */
+
 .snow {
     position: absolute;
     inset: 0;
-    z-index: 4;
+    z-index: 6;
     pointer-events: none;
-    overflow: hidden;
 }
 
 .flake {
@@ -110,138 +202,83 @@ body {
     top: -15px;
     background: white;
     border-radius: 50%;
-    opacity: 0.85;
-    box-shadow: 0 0 6px rgba(255,255,255,0.7);
+    opacity: .9;
     animation: fall linear infinite;
 }
 
 @keyframes fall {
-    0% {
-        transform: translate3d(0, -20px, 0);
-    }
-    100% {
-        transform: translate3d(45px, 110vh, 0);
-    }
+    from { transform: translateY(-20px); }
+    to { transform: translateY(420px); }
 }
 
-/* MOBILE */
-@media(max-width: 600px) {
-    .tree {
-        width: 125px;
-        height: 55%;
-        bottom: 55px;
-    }
+/* Zurück */
 
-    .ground {
-        height: 95px;
-    }
+.link {
+    display: inline-block;
+    background: #D6AD70;
+    padding: 10px 20px;
+    border: 2px solid #202124;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+.link a {
+    color: #202124;
+    text-decoration: none;
 }
 </style>
 </head>
 
 <body>
 
-<div class="scene">
+<div class="bild">
+    <div class="scene">
 
-    <!-- DEIN FOTO -->
-    <div class="photo"></div>
+        <div class="tree tree-left"></div>
+        <div class="tree tree-right"></div>
 
-    <!-- LINKE TANNE -->
-    <div class="tree left">
-        <svg viewBox="0 0 200 600"
-             preserveAspectRatio="xMinYMax meet">
-            <path d="M95 600 L95 120"
-                  stroke="#49352e" stroke-width="15"/>
+        <div class="trunk trunk-left"></div>
+        <div class="trunk trunk-right"></div>
 
-            <g fill="#183c32">
-                <path d="M95 0 L15 160 L65 145 L5 245
-                         L65 225 L0 330 L75 300 L15 410
-                         L95 375 L180 410 L115 300
-                         L195 330 L125 225 L190 245
-                         L125 145 L175 160 Z"/>
-                <path d="M95 110 L25 255 L75 235 L10 350
-                         L75 320 L20 440 L95 400
-                         L170 440 L115 320 L180 350
-                         L115 235 L165 255 Z"
-                      fill="#24513e"/>
-            </g>
+        <div class="snow-cap cap-left"></div>
+        <div class="snow-cap cap-right"></div>
 
-            <g fill="#f5f1f3">
-                <path d="M95 0 L55 85 L85 75 L40 150
-                         L75 130 L20 235 L75 200
-                         L95 160 L115 200 L170 235
-                         L115 130 L150 150 L105 75
-                         L135 85 Z"/>
-                <path d="M75 235 L10 350 L65 320
-                         L95 285 L125 320 L180 350
-                         L115 235 L95 265 Z"/>
-                <path d="M75 320 L20 440 L95 400
-                         L170 440 L115 320 L95 350 Z"/>
-            </g>
-        </svg>
+        <div class="lights">
+            <div class="light"></div>
+            <div class="light"></div>
+            <div class="light"></div>
+            <div class="light"></div>
+            <div class="light"></div>
+            <div class="light"></div>
+        </div>
+
+        <div class="ground"></div>
+
+        <div class="snow" id="snow"></div>
+
     </div>
+</div>
 
-    <!-- RECHTE TANNE -->
-    <div class="tree right">
-        <svg viewBox="0 0 200 600"
-             preserveAspectRatio="xMinYMax meet">
-            <path d="M95 600 L95 120"
-                  stroke="#49352e" stroke-width="15"/>
-
-            <g fill="#183c32">
-                <path d="M95 0 L15 160 L65 145 L5 245
-                         L65 225 L0 330 L75 300 L15 410
-                         L95 375 L180 410 L115 300
-                         L195 330 L125 225 L190 245
-                         L125 145 L175 160 Z"/>
-                <path d="M95 110 L25 255 L75 235 L10 350
-                         L75 320 L20 440 L95 400
-                         L170 440 L115 320 L180 350
-                         L115 235 L165 255 Z"
-                      fill="#24513e"/>
-            </g>
-
-            <g fill="#f5f1f3">
-                <path d="M95 0 L55 85 L85 75 L40 150
-                         L75 130 L20 235 L75 200
-                         L95 160 L115 200 L170 235
-                         L115 130 L150 150 L105 75
-                         L135 85 Z"/>
-                <path d="M75 235 L10 350 L65 320
-                         L95 285 L125 320 L180 350
-                         L115 235 L95 265 Z"/>
-                <path d="M75 320 L20 440 L95 400
-                         L170 440 L115 320 L95 350 Z"/>
-            </g>
-        </svg>
-    </div>
-
-    <!-- SCHNEE AM BODEN -->
-    <div class="ground"></div>
-
-    <!-- FALLENDER SCHNEE -->
-    <div class="snow" id="snow"></div>
-
+<div class="link">
+    <a href="../kalender.html">Zurück</a>
 </div>
 
 <script>
 const snow = document.getElementById("snow");
 
-for (let i = 0; i < 90; i++) {
+for (let i = 0; i < 65; i++) {
     const flake = document.createElement("div");
     flake.className = "flake";
 
     const size = Math.random() * 5 + 2;
 
-    flake.style.left = Math.random() * 100 + "%";
     flake.style.width = size + "px";
     flake.style.height = size + "px";
+    flake.style.left = Math.random() * 100 + "%";
     flake.style.animationDuration =
-        (Math.random() * 8 + 5) + "s";
+        (Math.random() * 5 + 3) + "s";
     flake.style.animationDelay =
-        (-Math.random() * 15) + "s";
-    flake.style.opacity =
-        Math.random() * 0.7 + 0.3;
+        -(Math.random() * 8) + "s";
 
     snow.appendChild(flake);
 }
