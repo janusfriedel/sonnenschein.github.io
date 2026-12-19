@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amelie – 4. Advent</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #202124;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    color: #D6AD70;
+    margin: 35px 0;
+    font-size: 38px;
+}
+
+/* Hintergrund */
+
+.bild {
+    background: #681E36;
+    width: 100%;
+    padding: 45px 10px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Adventskranz */
+
+.scene {
+    position: relative;
+    width: 340px;
+    height: 370px;
+    max-width: 90vw;
+}
+
+/* Kranz */
+
+.wreath {
+    position: absolute;
+    width: 275px;
+    height: 275px;
+    left: 50%;
+    top: 65px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at center,
+            transparent 43%,
+            #214b35 44%,
+            #173d2b 59%,
+            #102b21 70%,
+            transparent 71%);
+    z-index: 1;
+}
+
+/* Einzelne Tannenzweige */
+
+.branch {
+    position: absolute;
+    width: 100px;
+    height: 12px;
+    background: #24583c;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.branch::before,
+.branch::after {
+    content: "";
+    position: absolute;
+    width: 65px;
+    height: 8px;
+    background: #34704b;
+    border-radius: 50%;
+}
+
+.branch::before {
+    top: -12px;
+    left: 15px;
+    transform: rotate(25deg);
+}
+
+.branch::after {
+    bottom: -12px;
+    left: 15px;
+    transform: rotate(-25deg);
+}
+
+.b1 { top: 90px; left: 30px; transform: rotate(35deg); }
+.b2 { top: 90px; right: 30px; transform: rotate(145deg); }
+.b3 { bottom: 80px; left: 30px; transform: rotate(-35deg); }
+.b4 { bottom: 80px; right: 30px; transform: rotate(-145deg); }
+.b5 { top: 175px; left: 5px; transform: rotate(90deg); }
+.b6 { top: 175px; right: 5px; transform: rotate(90deg); }
+
+/* Kerzen */
+
+.candle {
+    position: absolute;
+    width: 30px;
+    height: 95px;
+    background: linear-gradient(
+        90deg,
+        #9b253c,
+        #c94c5b,
+        #9b253c
+    );
+    border-radius: 5px 5px 2px 2px;
+    z-index: 4;
+    box-shadow: 2px 3px 6px rgba(0,0,0,0.3);
+}
+
+.candle::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 12px;
+    background: #29231d;
+    top: -10px;
+    left: 14px;
+}
+
+/* Flammen */
+
+.flame {
+    position: absolute;
+    top: -37px;
+    left: 7px;
+    width: 16px;
+    height: 27px;
+    background: radial-gradient(
+        ellipse at 50% 70%,
+        #fff4ad 0%,
+        #ffca43 45%,
+        #f07822 100%
+    );
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    transform: rotate(5deg);
+    box-shadow: 0 0 15px 5px rgba(255,190,60,0.35);
+    animation: flicker 1s infinite alternate;
+}
+
+@keyframes flicker {
+    0% {
+        transform: rotate(-5deg) scale(0.95);
+        opacity: 0.85;
+    }
+    100% {
+        transform: rotate(5deg) scale(1.08);
+        opacity: 1;
+    }
+}
+
+/* Kerzenpositionen */
+
+.c1 {
+    top: 60px;
+    left: 75px;
+}
+
+.c2 {
+    top: 60px;
+    right: 75px;
+}
+
+.c3 {
+    bottom: 30px;
+    left: 75px;
+}
+
+.c4 {
+    bottom: 30px;
+    right: 75px;
+}
+
+/* Goldene Dekoration */
+
+.decoration {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background: radial-gradient(circle at 30% 30%, #fff0b0, #c18b37);
+    border-radius: 50%;
+    z-index: 5;
+    box-shadow: 0 0 5px rgba(255,220,140,0.4);
+}
+
+.d1 { top: 105px; left: 65px; }
+.d2 { top: 145px; right: 45px; }
+.d3 { bottom: 105px; left: 50px; }
+.d4 { bottom: 110px; right: 65px; }
+.d5 { top: 205px; left: 160px; }
+
+/* Schleifen */
+
+.bow {
+    position: absolute;
+    width: 35px;
+    height: 22px;
+    z-index: 5;
+}
+
+.bow::before,
+.bow::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 20px;
+    background: #a52c43;
+    border: 1px solid #d36b75;
+    border-radius: 50% 50% 5px 50%;
+}
+
+.bow::before {
+    left: 0;
+    transform: rotate(25deg);
+}
+
+.bow::after {
+    right: 0;
+    transform: rotate(-25deg) scaleX(-1);
+}
+
+.bow1 { top: 155px; left: 30px; }
+.bow2 { top: 155px; right: 30px; }
+
+/* Zurück-Link */
+
+.link {
+    display: inline-block;
+    background: #D6AD70;
+    padding: 10px 20px;
+    border: 2px solid #202124;
+    border-radius: 10px;
+    margin-top: 40px;
+}
+
+.link a {
+    color: #202124;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>4. Advent</h1>
+
+<div class="bild">
+
+    <div class="scene">
+
+        <div class="wreath"></div>
+
+        <div class="branch b1"></div>
+        <div class="branch b2"></div>
+        <div class="branch b3"></div>
+        <div class="branch b4"></div>
+        <div class="branch b5"></div>
+        <div class="branch b6"></div>
+
+        <div class="candle c1">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle c2">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle c3">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle c4">
+            <div class="flame"></div>
+        </div>
+
+        <div class="decoration d1"></div>
+        <div class="decoration d2"></div>
+        <div class="decoration d3"></div>
+        <div class="decoration d4"></div>
+        <div class="decoration d5"></div>
+
+        <div class="bow bow1"></div>
+        <div class="bow bow2"></div>
+
+    </div>
+
+</div>
+
+<div class="link">
+    <a href="../kalender.html">Zurück</a>
+</div>
+
+</body>
+</html>
